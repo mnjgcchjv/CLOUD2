@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Cloud Master - RA7, RA8, RA9 Completo | IES Europa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background: #0a0e1a;
+            color: #e2e8f0;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            border-bottom: 1px solid #334155;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            color: #94a3b8;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: #1e293b;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            color: #cbd5e1;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.8rem;
+        }
+
+        .nav-btn.active {
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 0 12px rgba(59,130,246,0.5);
+        }
+
+        .nav-btn:hover:not(.active) {
+            background: #334155;
+            color: white;
+        }
+
+        .panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .panel.active-panel {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .grid-3col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .grid-4col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #2d3a5e;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-3px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 1px solid #2d3a5e;
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .card-subtitle {
+            font-size: 0.7rem;
+            color: #94a3b8;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 2rem;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+
+        .badge.relacional { background: #3b82f6; color: white; }
+        .badge.nosql { background: #10b981; color: white; }
+        .badge.analitica { background: #f59e0b; color: #1e293b; }
+        .badge.aws { background: #ff9900; color: #1e293b; }
+        .badge.gcp { background: #4285f4; color: white; }
+        .badge.azure { background: #0078d4; color: white; }
+        .badge.correct { background: #059669; }
+        .badge.wrong { background: #dc2626; }
+
+        .list-dot {
+            list-style: none;
+            padding-left: 0;
+        }
+        .list-dot li {
+            padding-left: 1.2rem;
+            position: relative;
+            margin: 0.5rem 0;
+            font-size: 0.85rem;
+        }
+        .list-dot li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .tip-banner {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-left: 5px solid #facc15;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .warning-banner {
+            background: linear-gradient(135deg, #2d1a1a, #1a0f0f);
+            border-left: 5px solid #dc2626;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .question-card {
+            background: #1e293b;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-options {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            margin: 0.5rem 0;
+        }
+
+        .question-answer {
+            background: #0f172a;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0f172a;
+            border-radius: 1rem;
+            overflow: hidden;
+            font-size: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            padding: 0.7rem;
+            text-align: left;
+            border-bottom: 1px solid #2d3a5e;
+        }
+
+        th {
+            background: #1e293b;
+            color: #94a3b8;
+        }
+
+        button {
+            background: #3b82f6;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover { background: #2563eb; }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #1e293b;
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 1rem; }
+            .header-content { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-content">
+        <div class="logo">
+            <h1>☁️ Cloud Master</h1>
+            <p>RA 7, 8, 9 | IES Europa - Davinia Mendía</p>
+        </div>
+        <div class="nav-buttons">
+            <button class="nav-btn active" data-panel="inicio">🏠 Inicio</button>
+            <button class="nav-btn" data-panel="temario">📘 Temario</button>
+            <button class="nav-btn" data-panel="preguntas">📋 Preguntas Ejemplo</button>
+            <button class="nav-btn" data-panel="trucos">🧠 Trucos</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- PANEL INICIO -->
+    <div id="panel-inicio" class="panel active-panel">
+        <div style="text-align: center; margin: 1.5rem 0;">
+            <h2 style="font-size: 1.8rem;">🎯 Prepárate para el Examen Cloud</h2>
+            <p style="color: #94a3b8;">Temario completo RA7, RA8, RA9 + Preguntas ejemplo de exámenes reales + Trucos</p>
+        </div>
+        <div class="grid-3col">
+            <div class="card"><span class="badge" style="background:#3b82f6;">📦 RA7</span><h3>Almacenamiento</h3><p>EBS, S3, EFS, Glacier + Persistent Disk, Disk Storage, Filestore, Files</p></div>
+            <div class="card"><span class="badge" style="background:#10b981;">🗄️ RA8</span><h3>Bases de Datos</h3><p>Relacionales (RDS, Aurora) | NoSQL (DynamoDB) | Analíticas (Redshift)</p></div>
+            <div class="card"><span class="badge" style="background:#f59e0b;">🏗️ RA9</span><h3>Arquitectura</h3><p>5 pilares + Trusted Advisor + Preguntas oficiales</p></div>
+        </div>
+        <div class="tip-banner">
+            🔥 <strong>TIP EXAMEN:</strong> "barato y poco frecuente" → Glacier | "MySQL/PostgreSQL" → RDS/Aurora | "muchas instancias" → EFS
+        </div>
+        <div class="warning-banner">
+            ⚠️ <strong>SOSTENIBILIDAD:</strong> Es pilar en <strong>AWS y GCP</strong>, pero <strong>NO es pilar oficial en Azure</strong>.
+        </div>
+    </div>
+
+    <!-- ================= PANEL TEMARIO COMPLETO ================= -->
+    <div id="panel-temario" class="panel">
+        <h2 style="margin-bottom: 1rem;">📘 Temario Completo RA7, RA8, RA9</h2>
+
+        <!-- RA7 COMPLETO con todos los servicios multi-cloud -->
+        <div style="margin-bottom: 2rem;">
+            <h3 style="color:#3b82f6;">📦 RA7 - Servicios de Almacenamiento</h3>
+            
+            <h4 style="margin: 1rem 0 0.5rem;">💾 Almacenamiento de Bloques (discos virtuales)</h4>
+            <div class="grid-3col">
+                <div class="card"><div class="card-header"><span class="card-icon">💾</span><div><div class="card-title">Amazon EBS</div><div class="card-subtitle">AWS</div></div></div><ul class="list-dot"><li>Discos virtuales para EC2</li><li>Alto rendimiento, bajo nivel</li><li>Ideal para SO y BD</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">💾</span><div><div class="card-title">Google Persistent Disk</div><div class="card-subtitle">GCP</div></div></div><ul class="list-dot"><li>Equivalente a EBS en GCP</li><li>Discos persistentes</li><li>Escalables en rendimiento</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">💾</span><div><div class="card-title">Azure Disk Storage</div><div class="card-subtitle">Azure</div></div></div><ul class="list-dot"><li>Discos virtuales en Azure</li><li>Premium, Standard, Ultra</li><li>Integración con VMs</li></ul></div>
+            </div>
+
+            <h4 style="margin: 1rem 0 0.5rem;">📦 Almacenamiento de Objetos</h4>
+            <div class="grid-3col">
+                <div class="card"><div class="card-header"><span class="card-icon">📦</span><div><div class="card-title">Amazon S3</div><div class="card-subtitle">AWS</div></div></div><ul class="list-dot"><li>Buckets, hasta 5 TB/objeto</li><li>No modificación</li><li>Versionado, logging, replicación</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">📦</span><div><div class="card-title">Google Cloud Storage</div><div class="card-subtitle">GCP</div></div></div><ul class="list-dot"><li>Orientado a Big Data/ML</li><li>Integración con Compute Engine</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">📦</span><div><div class="card-title">Azure Blob Storage</div><div class="card-subtitle">Azure</div></div></div><ul class="list-dot"><li>Ideal para análisis y backup</li><li>Integración Microsoft</li></ul></div>
+            </div>
+
+            <h4 style="margin: 1rem 0 0.5rem;">🔗 Almacenamiento de Ficheros (compartido en red)</h4>
+            <div class="grid-3col">
+                <div class="card"><div class="card-header"><span class="card-icon">🔗</span><div><div class="card-title">Amazon EFS</div><div class="card-subtitle">AWS</div></div></div><ul class="list-dot"><li>NFSv4, múltiples EC2</li><li>Escalable automáticamente</li><li>Compartido entre instancias</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">🔗</span><div><div class="card-title">Google Filestore</div><div class="card-subtitle">GCP</div></div></div><ul class="list-dot"><li>Equivalente a EFS en GCP</li><li>NFS compartido</li><li>Para GCE instances</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">🔗</span><div><div class="card-title">Azure Files</div><div class="card-subtitle">Azure</div></div></div><ul class="list-dot"><li>SMB/NFS compartido</li><li>Para VMs de Azure</li><li>Acceso híbrido</li></ul></div>
+            </div>
+
+            <h4 style="margin: 1rem 0 0.5rem;">🧊 Archivado de Datos (Cold Storage)</h4>
+            <div class="grid-3col">
+                <div class="card"><div class="card-header"><span class="card-icon">🧊</span><div><div class="card-title">Amazon S3 Glacier</div><div class="card-subtitle">AWS</div></div></div><ul class="list-dot"><li>Muy barato</li><li>Recuperación lenta (horas/días)</li><li>Cumplimiento normativo</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">🧊</span><div><div class="card-title">Google Nearline/Coldline</div><div class="card-subtitle">GCP</div></div></div><ul class="list-dot"><li>Nearline (30 días)</li><li>Coldline (90 días)</li><li>Archive (365 días)</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">🧊</span><div><div class="card-title">Azure Archive Storage</div><div class="card-subtitle">Azure</div></div></div><ul class="list-dot"><li>Bajo coste</li><li>Rehidratación horas</li><li>Para datos históricos</li></ul></div>
+            </div>
+
+            <div class="tip-banner">📌 <strong>Laboratorio 4 (EBS):</strong> Corregir ubicación de labsuser.pem → "AWS Details" (no "Details")</div>
+        </div>
+
+        <!-- RA8 - CLASIFICACIÓN SEPARADA -->
+        <div style="margin-bottom: 2rem;">
+            <h3 style="color:#10b981;">🗄️ RA8 - Servicios de Bases de Datos</h3>
+            
+            <h4 style="color:#3b82f6; margin: 1rem 0 0.5rem;">📊 BASES DE DATOS RELACIONALES (SQL)</h4>
+            <div class="grid-2col">
+                <div class="card"><div class="card-header"><span class="card-icon">📊</span><div><div class="card-title">Amazon RDS</div></div></div><ul class="list-dot"><li>MySQL, PostgreSQL, Oracle, SQL Server</li><li>Nivel gratuito: 750h/mes 12 meses</li><li>Administrado: AWS gestiona parches, backups</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">⚡</span><div><div class="card-title">Amazon Aurora</div></div></div><ul class="list-dot"><li><strong>Creada por Amazon</strong></li><li>Compatible MySQL/PostgreSQL</li><li>5x más rápida que RDS, 99.99% disponible</li></ul></div>
+            </div>
+
+            <h4 style="color:#10b981; margin: 1rem 0 0.5rem;">🚀 BASES DE DATOS NoSQL</h4>
+            <div class="grid-2col">
+                <div class="card"><div class="card-header"><span class="card-icon">🚀</span><div><div class="card-title">Amazon DynamoDB</div></div></div><ul class="list-dot"><li>Escalabilidad ilimitada</li><li>Documentos JSON / tablas globales</li><li>Milisegundos de respuesta</li><li>Más rápido que relacionales, menos flexible</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">🗂️</span><div><div class="card-title">Otros NoSQL</div></div></div><ul class="list-dot"><li>Google Cloud Bigtable (columnas, IoT, series temporales)</li><li>Azure Cosmos DB (multimodelo, global, múltiples APIs)</li><li>Azure Table Storage</li></ul></div>
+            </div>
+
+            <h4 style="color:#f59e0b; margin: 1rem 0 0.5rem;">📈 BASES DE DATOS ANALÍTICAS (Data Warehouse)</h4>
+            <div class="grid-2col">
+                <div class="card"><div class="card-header"><span class="card-icon">📈</span><div><div class="card-title">Amazon Redshift</div></div></div><ul class="list-dot"><li>Procesamiento en paralelo</li><li>Big Data / Business Intelligence</li><li>Análisis de grandes volúmenes</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">🔍</span><div><div class="card-title">BigQuery (GCP)</div></div></div><ul class="list-dot"><li>Analítico serverless</li><li>Consulta petabytes en segundos</li><li>Sin gestión de infraestructura</li></ul></div>
+            </div>
+
+            <h4 style="color:#94a3b8; margin: 1rem 0 0.5rem;">📐 ESCALADO</h4>
+            <div class="grid-2col">
+                <div class="card"><div class="card-header"><span class="card-icon">⬆️</span><div><div class="card-title">Escalado Vertical</div></div></div><ul class="list-dot"><li>Aumentar CPU/RAM a la misma máquina</li><li>Limitado físicamente, requiere parada</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">⬅️➡️</span><div><div class="card-title">Escalado Horizontal</div></div></div><ul class="list-dot"><li>Añadir más máquinas al sistema</li><li><strong>Mejor para la nube</strong></li><li>Alta disponibilidad</li></ul></div>
+            </div>
+        </div>
+
+        <!-- RA9 -->
+        <div style="margin-bottom: 2rem;">
+            <h3 style="color:#f59e0b;">🏗️ RA9 - Arquitectura Cloud (Well-Architected Framework)</h3>
+            
+            <h4 style="margin: 1rem 0 0.5rem;">🎯 Los 5 Pilares + Sostenibilidad</h4>
+            <div class="grid-3col">
+                <div class="card"><div class="card-header"><span class="card-icon">🔐</span><div><div class="card-title">Seguridad</div></div></div><ul class="list-dot"><li>Menor privilegio</li><li>Cifrado en tránsito/reposo</li><li>Zero Trust</li><li>Gestión de identidades</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">🔄</span><div><div class="card-title">Fiabilidad</div></div></div><ul class="list-dot"><li>MTBF, MTTR, MTTF</li><li>Tolerancia a fallos</li><li>Zonas de disponibilidad</li><li>Desacoplamiento de componentes</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">⚡</span><div><div class="card-title">Eficiencia Rendimiento</div></div></div><ul class="list-dot"><li>Serverless / Autoescalado</li><li>Usar recursos justos</li><li>Eficacia ≠ Eficiencia</li><li>Selección de recursos adecuados</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">💰</span><div><div class="card-title">Optimización Costes</div></div></div><ul class="list-dot"><li>Pago por uso</li><li>Evitar sobreaprovisionamiento</li><li>Right-sizing</li><li>Alertas de gastos</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">📈</span><div><div class="card-title">Excelencia Operativa</div></div></div><ul class="list-dot"><li>Automatización (CI/CD)</li><li>Monitorización (CloudWatch)</li><li>Mejora continua</li><li>Procesos repetibles</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">🌱</span><div><div class="card-title">Sostenibilidad</div></div></div><ul class="list-dot"><li><strong>AWS: SÍ es pilar</strong></li><li><strong>GCP: SÍ es pilar</strong></li><li><strong style="color:#dc2626">Azure: NO es pilar oficial</strong></li><li>Regiones verdes, eficiencia energética</li></ul></div>
+            </div>
+
+            <h4 style="margin: 1rem 0 0.5rem;">🤖 AWS Trusted Advisor</h4>
+            <div class="card">
+                <ul class="list-dot">
+                    <li><strong>5 categorías que analiza:</strong> Optimización de costes, Mejora del rendimiento, Seguridad, Tolerancia a fallos (Fiabilidad), Límites de servicio</li>
+                    <li><strong>Equivalentes:</strong> Azure Advisor (Microsoft) | Google Cloud Recommender (GCP)</li>
+                    <li>Recomendaciones en <strong>tiempo real</strong> para optimizar infraestructura</li>
+                </ul>
+            </div>
+
+            <h4 style="margin: 1rem 0 0.5rem;">📊 Eficacia vs Eficiencia</h4>
+            <div class="grid-2col">
+                <div class="card"><div class="card-header"><span class="card-icon">✅</span><div><div class="card-title">Eficacia</div></div></div><p>El servidor responde <strong>correctamente</strong> a todas las solicitudes. <strong>CUMPLE el objetivo</strong>.</p></div>
+                <div class="card"><div class="card-header"><span class="card-icon">⚡</span><div><div class="card-title">Eficiencia</div></div></div><p>Responde correctamente usando <strong>solo los recursos necesarios</strong>, sin desperdicio. <strong>AHORRA recursos</strong>.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PANEL PREGUNTAS EJEMPLO (10 preguntas RA9 + RA8) ================= -->
+    <div id="panel-preguntas" class="panel">
+        <h2 style="margin-bottom: 1rem;">📋 Preguntas Ejemplo (de exámenes reales)</h2>
+        <p style="color:#94a3b8; margin-bottom: 1rem;">Basadas en el PDF "RA 8 Y RA 9 CLOUD.pdf" - Páginas 1-6</p>
+
+        <!-- RA8 Preguntas -->
+        <div class="card">
+            <h3 style="color:#10b981;">🗄️ RA8 - Bases de Datos (Pág. 1-3)</h3>
+            
+            <div class="question-card"><div class="question-text">1️⃣ En Amazon Web Services (AWS) el servicio de bases de datos administrado se denomina:</div><div class="question-options">a) Amazon RDS &nbsp;&nbsp; b) MySQL &nbsp;&nbsp; c) Amazon no tiene &nbsp;&nbsp; d) Amazon DynamoDB</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>a) Amazon RDS</strong></div></div>
+
+            <div class="question-card"><div class="question-text">2️⃣ Una base de datos administrada:</div><div class="question-options">a) Es no relacional &nbsp;&nbsp; b) Tiene capacidad ilimitada &nbsp;&nbsp; c) Administra todo salvo los datos &nbsp;&nbsp; d) Instalada en EC2</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>c) Administra todo salvo los datos</strong> (el cliente solo gestiona datos y aplicación)</div></div>
+
+            <div class="question-card"><div class="question-text">3️⃣ Al configurar una base de datos Amazon RDS se debe crear:</div><div class="question-options">a) Ninguna &nbsp;&nbsp; b) Regla para EC2 &nbsp;&nbsp; c) Puerto 3306 &nbsp;&nbsp; d) Grupo de seguridad web</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>d) Un grupo de seguridad web para que las instancias EC2 se puedan conectar</strong></div></div>
+
+            <div class="question-card"><div class="question-text">4️⃣ Selecciona características de las bases de datos NoSQL (múltiples):</div><div class="question-options">a) SQL &nbsp;&nbsp; b) Filas y columnas &nbsp;&nbsp; c) Atributos diferentes en misma tabla &nbsp;&nbsp; d) Clave-valor, recuperación rápida</div><div class="question-answer"><span class="badge correct">✓ Correctas</span> <strong>c) Atributos diferentes en misma tabla</strong> y <strong>d) Clave-valor, recuperación rápida</strong></div></div>
+
+            <div class="question-card"><div class="question-text">5️⃣ ¿Cuál es un servicio de base de datos NO relacional de AWS?</div><div class="question-options">a) Redshift &nbsp;&nbsp; b) RDS &nbsp;&nbsp; c) DynamoDB &nbsp;&nbsp; d) PostgreSQL</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>c) DynamoDB</strong></div></div>
+
+            <div class="question-card"><div class="question-text">6️⃣ ¿Cuál de los siguientes SGBD relacionales ha sido diseñado para la nube por Amazon y es compatible con MySQL y PostgreSQL?</div><div class="question-options">a) DynamoDB &nbsp;&nbsp; b) RDS &nbsp;&nbsp; c) Aurora &nbsp;&nbsp; d) Redshift</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>c) Amazon Aurora</strong></div></div>
+
+            <div class="question-card"><div class="question-text">7️⃣ Amazon Redshift está pensado para trabajar con grandes cantidades de datos y extraer información en segundos. ¿Verdadero o Falso?</div><div class="question-options">Verdadero / Falso</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>Verdadero</strong> (Redshift es analítico/data warehouse con procesamiento paralelo)</div></div>
+
+            <div class="question-card"><div class="question-text">8️⃣ En una base de datos administrada el proveedor gestiona la tolerancia a fallos, la disponibilidad pero NO el escalado. ¿Verdadero o Falso?</div><div class="question-options">Verdadero / Falso</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>Falso</strong> (el proveedor también gestiona el escalado)</div></div>
+
+            <div class="question-card"><div class="question-text">9️⃣ Típicamente una BD administrada por el proveedor será más cara que una administrada por el cliente. ¿Verdadero o Falso?</div><div class="question-options">Verdadero / Falso</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>Verdadero</strong> (el proveedor asume gestión, parches, backups, alta disponibilidad)</div></div>
+
+            <div class="question-card"><div class="question-text">🔟 En una BD administrada, ¿de qué se encarga el cliente?</div><div class="question-options">(Respuesta del PDF)</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>De la optimización de sus aplicaciones</strong> (y de la gestión de los datos)</div></div>
+        </div>
+
+        <!-- RA9 Preguntas (10 preguntas del PDF páginas 3-6) -->
+        <div class="card" style="margin-top: 1.5rem;">
+            <h3 style="color:#f59e0b;">🏗️ RA9 - Arquitectura (Pág. 3-6)</h3>
+
+            <div class="question-card"><div class="question-text">1️⃣ ¿Qué servicio de AWS ofrece orientación en tiempo real para ayudar a aprovisionar recursos siguiendo las buenas prácticas de AWS?</div><div class="question-options">Amazon EC2 / AWS Trusted Advisor / AWS Config / CloudWatch</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>AWS Trusted Advisor</strong></div></div>
+
+            <div class="question-card"><div class="question-text">2️⃣ ¿Cuál de las siguientes opciones no es una de las cuatro áreas del pilar de eficiencia del rendimiento de AWS Well-Architected Framework?</div><div class="question-options">a) Revisión &nbsp;&nbsp; b) Trazabilidad &nbsp;&nbsp; c) Compensaciones &nbsp;&nbsp; d) Selección</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>a) Revisión</strong> (las áreas son: Selección, Compensaciones, Trazabilidad, Monitorización)</div></div>
+
+            <div class="question-card"><div class="question-text">3️⃣ ¿Qué pilar del Well-Architected Framework NO forma parte de los 5 pilares clásicos?</div><div class="question-options">a) Fiabilidad &nbsp;&nbsp; b) Seguridad &nbsp;&nbsp; c) Excelencia operativa &nbsp;&nbsp; d) Disponibilidad</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>d) Disponibilidad</strong> (Disponibilidad está dentro del pilar de Fiabilidad)</div></div>
+
+            <div class="question-card"><div class="question-text">4️⃣ ¿Qué pilar se centra en la capacidad de un sistema para recuperarse de fallos y mantener el servicio?</div><div class="question-options">a) Seguridad &nbsp;&nbsp; b) Fiabilidad &nbsp;&nbsp; c) Eficiencia &nbsp;&nbsp; d) Costes</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>b) Fiabilidad</strong></div></div>
+
+            <div class="question-card"><div class="question-text">5️⃣ ¿Qué significa MTBF?</div><div class="question-options">a) Tiempo medio entre fallos &nbsp;&nbsp; b) Tiempo medio reparación &nbsp;&nbsp; c) Tiempo hasta fallo &nbsp;&nbsp; d) Disponibilidad</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>a) Tiempo medio entre fallos (Mean Time Between Failures)</strong></div></div>
+
+            <div class="question-card"><div class="question-text">6️⃣ ¿Qué significa MTTR?</div><div class="question-options">a) Tiempo medio entre fallos &nbsp;&nbsp; b) Tiempo medio reparación &nbsp;&nbsp; c) Tiempo hasta fallo &nbsp;&nbsp; d) Disponibilidad</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>b) Tiempo medio de reparación (Mean Time To Repair)</strong></div></div>
+
+            <div class="question-card"><div class="question-text">7️⃣ ¿Qué pilar recomienda el uso de serverless y autoescalado para optimizar recursos?</div><div class="question-options">a) Seguridad &nbsp;&nbsp; b) Fiabilidad &nbsp;&nbsp; c) Eficiencia del rendimiento &nbsp;&nbsp; d) Optimización de costes</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>c) Eficiencia del rendimiento</strong></div></div>
+
+            <div class="question-card"><div class="question-text">8️⃣ ¿Qué pilar busca evitar el sobreaprovisionamiento y pagar solo por lo que se usa?</div><div class="question-options">a) Seguridad &nbsp;&nbsp; b) Fiabilidad &nbsp;&nbsp; c) Eficiencia &nbsp;&nbsp; d) Optimización de costes</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>d) Optimización de costes</strong></div></div>
+
+            <div class="question-card"><div class="question-text">9️⃣ ¿La sostenibilidad es un pilar oficial en todos los proveedores cloud?</div><div class="question-options">a) Sí, en todos &nbsp;&nbsp; b) No en ninguno &nbsp;&nbsp; c) Solo en AWS y GCP &nbsp;&nbsp; d) Solo en Azure</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>c) Solo en AWS y GCP</strong> (Azure NO lo tiene como pilar oficial)</div></div>
+
+            <div class="question-card"><div class="question-text">🔟 ¿Cuál es la diferencia entre eficacia y eficiencia en el contexto de arquitectura cloud?</div><div class="question-options">a) Eficacia=barato, eficiencia=rápido &nbsp;&nbsp; b) Eficacia=cumple objetivo, eficiencia=usa recursos mínimos &nbsp;&nbsp; c) Son lo mismo</div><div class="question-answer"><span class="badge correct">✓ Correcta</span> <strong>b) Eficacia = cumple el objetivo; Eficiencia = cumple usando el mínimo de recursos</strong></div></div>
+        </div>
+    </div>
+
+    <!-- ================= PANEL TRUCOS ================= -->
+    <div id="panel-trucos" class="panel">
+        <h2 style="margin-bottom: 1rem;">🧠 Trucos que no se olvidan</h2>
+        <div class="grid-2col">
+            <div class="card"><div class="card-header"><span class="card-icon">💾</span><div><div class="card-title">EBS</div></div></div><p><strong>"ES para UNO"</strong> → Disco duro para UNA sola máquina</p></div>
+            <div class="card"><div class="card-header"><span class="card-icon">📦</span><div><div class="card-title">S3</div></div></div><p><strong>"Súper Scalable"</strong> → Cajón gigante, 5 TB, sin modificación</p></div>
+            <div class="card"><div class="card-header"><span class="card-icon">🔗</span><div><div class="card-title">EFS</div></div></div><p><strong>"El Fichero Simultáneo"</strong> → Varias máquinas, misma carpeta</p></div>
+            <div class="card"><div class="card-header"><span class="card-icon">🧊</span><div><div class="card-title">Glacier</div></div></div><p><strong>"Guarda Largo"</strong> → Barato guardar, lento recuperar</p></div>
+            <div class="card"><div class="card-header"><span class="card-icon">📊</span><div><div class="card-title">RDS</div></div></div><p><strong>"Relacional De Siempre"</strong> → SQL, tablas, AWS lo gestiona</p></div>
+            <div class="card"><div class="card-header"><span class="card-icon">⚡</span><div><div class="card-title">Aurora</div></div></div><p><strong>"A toda pastilla"</strong> → Creada por Amazon, 5x más rápida</p></div>
+            <div class="card"><div class="card-header"><span class="card-icon">🚀</span><div><div class="card-title">DynamoDB</div></div></div><p><strong>"Datos rápidos"</strong> → NoSQL, escalabilidad infinita</p></div>
+            <div class="card"><div class="card-header"><span class="card-icon">📈</span><div><div class="card-title">Redshift</div></div></div><p><strong>"Reportes enormes"</strong> → Business Intelligence, paralelo</p></div>
+        </div>
+        <div class="tip-banner">🔥 <strong>PALABRAS MÁGICAS:</strong> "barato/poco frecuente" → Glacier | "MySQL/PostgreSQL" → RDS/Aurora | "muchas instancias" → EFS | "MTBF/MTTR" → Fiabilidad</div>
+        <div class="warning-banner">⚠️ <strong>RECUERDA:</strong> Sostenibilidad es pilar en AWS y GCP, pero <strong>NO en Azure</strong></div>
+    </div>
+
+    <div class="footer">
+        Basado en apuntes oficiales de Davinia Mendía - IES Europa | Preguntas extraídas del PDF "RA 8 Y RA 9 CLOUD.pdf"
+    </div>
+</div>
+
+<script>
+    function switchToPanel(panelId) {
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active-panel'));
+        document.getElementById(`panel-${panelId}`).classList.add('active-panel');
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        const target = Array.from(document.querySelectorAll('.nav-btn')).find(btn => btn.dataset.panel === panelId);
+        if(target) target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.switchToPanel = switchToPanel;
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchToPanel(btn.dataset.panel)));
+</script>
+</body>
+</html>
